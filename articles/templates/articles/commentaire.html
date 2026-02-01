@@ -1,0 +1,62 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+
+<!-- FORMULAIRE NOUVEAU COM -->
+
+
+<div class="login-content">
+    <div class="wrapper_register">
+        <div class="title_register"><span>Votre commentaire</span></div>
+
+<form action="{% url 'comment_sent' article.id %}" method="POST">
+    {% csrf_token %}
+    <div class="form-div">
+
+    {% for field in commentform %}
+        <div class="fieldWrapper">
+            
+            <p>{{ field.label_tag }}</p> {{ field }}
+        </div>
+    {% endfor %}
+    <div class="button pointer">
+    <input type="submit" class= "pointer" value="Envoyer" /></div>
+</form>
+</div>
+</div></div></div>
+
+<h2 class="commentaires-precedents">Les commentaires précédents :</h2>
+
+<div class="commentaire-content">
+<div class="commentaires-commentaire">
+
+{% if not article.commentaries.all %}
+<p class="soyez-le-premier-com">Soyez le premier à écrire un commentaire...</p>
+
+<!-- LES COMMENTAIRES -->
+{% else %}
+    {% for commentary in article.commentaries.all %}
+    <div class="comment">
+
+    <div class="author-and-date">
+    {% if commentary.commentary_name %}
+    <h3 class="comment-author">{{ commentary.commentary_name }}
+    </h3>
+    {% else %}
+    <h3 class="comment-author">Auteur Inconnu
+    </h3>
+    {% endif %}
+
+    <p class="comment-date">Le {{ commentary.commentary_date|date:"d F Y" }}
+    </p></div>
+
+
+    <p class="comment-body">{{ commentary.commentary_body }}
+
+    </p>
+    </div>
+    {% endfor %}
+
+    {% endif %}
+    </div></div>
+{% endblock %}

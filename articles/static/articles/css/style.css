@@ -1,0 +1,1167 @@
+/*#region Général*/
+
+@font-face {
+	font-family: 'Julius';
+	src: url('/media/fonts/JuliusSansOne-Regular.ttf') format('truetype'),
+}
+@font-face {
+	font-family: 'Kurale';
+	src: url('/media/fonts/Kurale-Regular.ttf') format('truetype'),
+}
+
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body{
+    background-color:rgba(255, 255, 255, 1);
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+/*#endregion*/
+
+/*#region Header*/
+header {
+    display: flex;
+    height: 160px;
+    width: 100%;
+    position: fixed;
+
+    display: flex;
+    align-items: center;
+    background-color: rgba(28, 28, 28, 1);  
+    z-index: 1;
+
+}
+
+header h2 {
+    font-family: 'Julius' ;
+    font-size: 36px;
+    font-weight: 20;
+
+    color:rgba(255, 255, 255, 1);
+    display: flex;
+    margin: 2vw;
+}
+
+header a {
+    text-decoration: none;
+}
+
+header h2:hover {
+    color: rgba(226, 72, 84, 1);
+}
+
+header h2:active{
+    color: rgb(50, 9, 12);
+}
+
+header img {
+    height:150px;
+    margin-left: 45px;
+    margin-top: -18px;
+    margin-right: 40px;
+}
+
+.logo:hover {
+    transform: rotate(-5deg);
+}
+
+
+.user-button-div {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    margin-right: 45px;
+    align-items: center;
+}
+.user-button {
+    font-family: 'Julius' ;
+    font-size: 20px;
+    font-weight: 20;
+    letter-spacing: 0.5px;
+    color:rgba(255, 255, 255, 1);
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+    border-radius: 50px;
+    margin:8px
+}
+
+#senregistrer{
+    background-color: rgba(226, 72, 84, 1);
+}
+
+#senregistrer:hover{
+    background-color:  rgb(236, 97, 66);
+}
+.user-button:hover{
+    background-color:  rgb(236, 97, 66);
+}
+
+
+.img-user-connected {
+    height: 47px;
+    margin-left: auto;
+    
+}
+
+.user-connected-menu {
+    color:rgba(255, 255, 255, 1);
+    
+    background-color: #08121000;
+    border: none;
+    z-index: 2;
+    display: flex;
+
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-right: 48px ;
+    margin-top: 65px;
+}
+
+.connect_user {
+    font-family: 'Julius' ;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 20;
+    margin-right: 20px;
+    color:rgba(255, 255, 255, 1);
+}
+
+.connect_user:hover{
+    color: rgba(226, 72, 84, 1)
+}
+
+#user-menu {
+    display: none;
+    position: absolute;
+    right:130px;
+    top:92px;
+    border-radius: 50px;
+    background-color: rgba(226, 72, 84, 1);
+    padding: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+
+}
+
+.se-deconnecter {
+    font-family: 'Julius' ;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    font-weight: 20;
+    color:rgba(255, 255, 255, 1);
+
+}
+
+#user-menu:hover{
+    background-color:  rgb(236, 97, 66);
+}
+
+/*#endregion*/
+
+/* #region Footer */
+
+footer{
+    display: flex;
+    align-items: flex-end;
+    height:115px;
+    background-color:  rgba(28, 28, 28, 1);
+
+    font-family: 'Julius' ;
+    font-size: 20px;
+    font-weight: 20;
+    color:rgba(255, 255, 255, 1);
+
+}
+
+footer a {
+    text-decoration: none;
+}
+
+footer h3:hover {
+    color: rgba(226, 72, 84, 1);
+}
+
+footer h3:active {
+    color: rgb(50, 9, 12);
+}
+
+footer a h3 {
+    text-decoration: none;
+    font-family: 'Julius' ;
+    font-size: 20px;
+    color:rgba(255, 255, 255, 1);
+    letter-spacing: 0.5px;
+    font-weight: 20;
+}
+
+footer img {
+    width: 22px;
+}
+
+.left-div {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 180px;
+}
+
+.left-div h3 {
+    margin-top: 5px;
+}
+
+.contact-footer {
+    display: flex;
+    flex-direction: column;
+    margin-top: -94px;
+}
+
+
+.right-div {
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-right: 180px;
+}
+
+.right-div p {
+    font-size: 15px;
+}
+
+.insta {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-bottom: 33px;
+}
+
+.insta img {
+    margin-right: 10px;
+}
+
+#insta-img:hover {
+    transform: rotate(-5deg);
+}
+
+
+
+/* #endregion */
+
+/* #region FORM (login, register, contact, commentaires...) */
+
+.login-content {
+    padding-top: 237px;
+    padding-bottom: 77px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.wrapper_register {
+    font-family: "Kurale";
+    max-width: 500px;
+    width: 100%;
+    background-image: url(/media/img/background_form.jpg);
+    background-size: cover;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+}
+
+.wrapper_register .title_register {
+    height: 120px;
+    color: rgba(255, 255, 255, 1);
+    border-radius: 5px 5px 0 0;
+
+    font-size: 40px;
+    text-decoration: underline;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrapper_register form {
+    padding: 25px 35px;
+}
+
+.wrapper_register form .form-div {
+    height: fit-content;
+    position: relative;
+    background-color: rgba(237, 237, 237, 0.70);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.wrapper_register form .form-div input {
+    height: 100%;
+    width: 100%;
+    outline: none;
+    padding-left: 2px;
+    border-radius: 5px;
+    border: 1px solid rgb(136, 136, 136);
+    font-family: 'Kurale';
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+form .form-div input:focus {
+    border-color: #081210;
+}
+
+.wrapper_register form .pass {
+    margin-top: 12px;
+}
+
+.button {
+    margin-top: 20px;
+    width: 200px;
+    height: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.wrapper_register form .button input {
+    text-transform: uppercase;
+    padding: 5px;
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    border: 1px solid #151818;
+}
+
+form .button input:hover {
+    background: rgb(255, 255, 255);
+}
+.message-erreurs{
+    background-color: rgba(243,38,38,0.80);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    padding: 3px;
+}
+
+.pas-encore-compte {
+    padding-top: 20px;
+    font-size: 15px;
+    display: flex;
+    justify-content: center
+}
+
+.pas-encore-compte a:hover{
+    color: rgba(226, 72, 84, 1);
+}
+.pas-encore-compte a{
+    color: rgba(28, 28, 28, 1)
+}
+
+.wrapper_register form .signup-link {
+    text-align: center;
+    margin-top: 45px;
+    font-size: 17px;
+}
+
+.wrapper_register form .signup-link a {
+    color: #15bd85;
+    text-decoration: none;
+}
+
+.fieldWrapper textarea {
+    outline:none;
+}
+
+.commentaire-content {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+}
+
+.commentaires-commentaire{
+    margin: auto;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.commentaires-precedents {
+    justify-content: center;
+    display: flex;
+    font-family: "Kurale";
+    text-decoration: underline;
+    margin-bottom: 15px;
+    font-size: 30px;
+
+}
+
+.soyez-le-premier-com {
+    font-family: "Kurale";
+    font-size: 18px;
+    color:rgba(28, 28, 28, 1);
+    margin-bottom: 57px;
+}
+
+.comment {
+    font-family: "Kurale";
+    font-size: 18px;
+    color:rgba(28, 28, 28, 1);
+    margin-bottom: 57px;
+}
+/* #endregion */
+
+/* #region Galerie */
+.galerie-content {
+    display: flex;
+    margin: auto;
+    justify-content: center;
+    padding-top: 237px;
+}
+
+.container{
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    font-family: "Kurale";
+    padding: 20px;
+    background-color:rgba(246, 246, 246, 1);
+    width: 900px;
+    max-height: fit-content;
+    border-radius: 10px ;
+    margin: auto;
+}
+
+.container h2 {
+    color: rgba(28,28,28,1);
+    font-size: 40px;
+    text-decoration: underline;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 10px;
+}
+
+.slider-wrapper{
+    position: relative;
+    max-width: 650px;
+    max-height: fit-content;
+    margin: 0 auto;
+}
+
+.slider{
+    display: flex;
+    overflow-y:hidden;
+    overflow-x: hidden;
+
+/* Pour que le scroll ne s'arrête pas au milieu de deux images */
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+}
+
+.photo-div{
+    width:650px;
+    max-height: fit-content;
+    display: flex;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+}
+
+.slider a{
+    flex: 1 0 100%;
+    scroll-snap-align: start;
+    margin-right:5px;
+    min-width:500px;
+    display: flex;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+
+}
+
+.slider a img{    
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.caroussel-vertical {
+    height:650px;
+    border-radius: 10px;
+    display: flex;
+    margin-right: 120.25px;
+    margin-left: 120.25px;
+    align-items: center;
+}
+
+.caroussel-horizontal {
+    width: 650px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+}
+
+/* BOUTONS POUR NAVIGUER DANS GALLERY */
+.slider-nav{
+    display: flex;
+    column-gap: 1rem;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    z-index: 2;
+}
+
+.slider-nav a{
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: rgba(68, 57, 57, 0.822);
+    opacity: 0.75;
+    transition: opacity ease 0.25s;
+    
+}
+
+.slider-nav a:hover{
+    opacity:1;
+    background-color: rgb(249, 249, 249);
+} 
+
+
+/* GALERIE COMPLETE */
+.galerie-complete-content {
+    color: rgba(28,28,28,1);
+    font-size: 25px;
+    text-decoration: underline;
+    font-family: "Kurale";
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+    width: 900px;
+    height: fit-content;
+
+}
+
+.galerie-complete-content h2 {
+    display: flex;
+    justify-content: center;
+    margin-top: 57px;
+    margin-bottom: 50px;
+    
+}
+
+.galerie-complete {
+    width: 900px;
+    height: fit-content;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:50px
+
+}
+
+.photo-gallery{
+    display: none;
+    padding: 5px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+
+
+}
+
+
+.photo-horizontale {
+
+    max-width:459px;
+    max-height: 290px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+
+}
+
+.photo-verticale {
+
+    max-width:332px;
+    max-height: 443px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+}
+
+
+
+/* #endregion */
+
+/* #region Main */
+
+
+.main-content {
+    padding-top: 237px;
+    z-index: -1;
+}
+
+.img-right-div{
+    background-color: rgba(246, 246, 246, 1);
+}
+
+.img-left-div{
+    background-color: rgba(237, 237, 237, 1);
+}
+
+.img-left-div, .img-right-div {
+    width:750px;
+    height: 375px;
+    margin: auto;
+    margin-bottom: 77px;
+
+    border-radius: 10px ;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+
+    display: flex;
+
+    
+}
+
+.main-content a, .plus4 a {
+    font-family: 'Kurale' ;
+
+    color:rgba(28, 28, 28, 1);
+    text-decoration: none;
+}
+
+.main-content h2 , .plus4 h2{
+    text-transform: uppercase;
+    color: rgba(226, 72, 84, 1);
+    font-size: 26px;
+    float:top;
+
+}
+
+
+.main-date {
+    color:rgba(124, 5, 14, 1);
+    font-size: 14px;
+    font-weight: 120;
+    margin-top: 15px;
+    z-index: 0;
+
+}
+
+.main-date-left {
+    position: relative;
+    right:110px;
+
+}
+.main-date-right {
+    position: relative;
+    right:-110px
+    
+}
+
+
+.title-content {
+    height: 335px;
+    width: 335px;
+    display: block;
+    align-content: center;
+    overflow:scroll;
+    padding: 15px ;
+}
+
+.title-content p , .title-content h2 {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+    
+}
+
+.photos-right, .photos-left, .left-side, .right-side {
+    width: 365px;
+    height: 375px;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+    margin: auto;
+
+}
+
+
+.photo-right, .right-side {
+    float: right;
+}
+
+.photo-left, .left-side {
+    float : left;
+    margin-left: 15px
+}
+
+
+.photo-horizontale-main, .photo-verticale-main {
+    width: 335px;
+    height: 335px;
+    object-fit:cover;
+    border-radius: 10px;
+    display: flex;
+    margin: auto;
+}
+
+.plus4 {
+    display:none
+}
+
+
+.plus-img-main {
+    margin-bottom: 37px;
+}
+.plus-img-main:hover {
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    border-radius: 55px;
+}
+
+
+/* #endregion */
+
+/* #region Article */
+.article-main {
+    padding-top: 237px;
+
+}
+
+.article-content {
+    z-index: -1;
+    width:750px;
+    background-color: rgba(246, 246, 246, 1);
+    margin:auto;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    border-radius: 10px;
+    margin-bottom: 77px;
+
+    font-family: "Kurale";
+    font-size: 18px;
+    color:rgba(28, 28, 28, 1);
+    
+}
+
+.article-content button {
+    background-color:#08121000 ;
+    border:none
+}
+
+.article-content button:hover {
+    background-color:#08121000;
+    border:none
+}
+
+.photo-horizontale-article, .photo-square-article, .photo-verticale-article, .article-text, .footer-article,
+.display-comments, .mask-comment {
+    display:flex;
+    margin: auto;
+    justify-content: center;
+}
+
+
+
+.article-date {
+    font-size: 18px;
+    color: rgba(124,5,14,1);
+    padding-left: 52px;
+    padding-top: 15px;
+}
+
+.article-title-div {
+    width: 370px;
+}
+
+.article-title {
+    font-size: 40px;
+    text-transform: uppercase;
+    color: rgba(226, 72, 84, 1);
+    padding-right: 52px;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    text-align: right;
+    line-height: 35px;
+}
+
+.date-and-title{
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 35px ;
+}
+
+
+
+
+.photo-horizontale-article, .photo-square-article, .photo-verticale-article {
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    margin-bottom: 32px;  
+}
+.photo-horizontale-article {
+    width:646px;
+}
+
+.photo-verticale-article {
+    height: 550px;
+}
+
+.photo-square-article{
+    height: 550px;
+}
+
+
+
+
+.article-text {
+    font-size: 24px;
+    padding-left: 52px;
+    padding-right: 52px;
+
+    text-align: center;
+}
+
+
+
+.footer-article  {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.like-form, .comment-form {
+    display: flex;
+    text-align: center;
+    align-items: center;
+}
+
+.like-form {
+    margin-right: 50px;
+}
+.comment-form {
+    margin-left: 50px;
+}
+
+
+.liked-image{
+    width: 39px; 
+    height: 39px; 
+    background-image: url('/media/img/like_fill.png');
+    background-size: cover;
+    margin-right: 8px;
+
+}
+
+.unliked-image, .unliked-image-not-authenticated {
+    width: 39px; 
+    height: 39px; 
+    background-image: url('/media/img/like_blank.png');
+    background-size: cover;
+    margin-right: 8px;
+
+}
+
+.liked-image:hover , .unliked-image:hover, .unliked-image-not-authenticated:hover{
+    width: 39px; 
+    height: 39px; 
+    background-image: url('/media/img/like_hover.png');
+    background-size: cover;
+}
+
+
+.footer-article{
+    position: relative;
+}
+.connect-for-like, .connect-for-comment, #connect-for-comment2 {
+    display: none;
+    font-size: 14px;
+    color:rgba(255, 255, 255, 1);
+    display: none;
+
+    border-radius: 50px;
+    background-color: rgba(226, 72, 84, 1);
+    padding: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.connect-for-like {
+    position: absolute;
+    top:20px;
+    left:110px;
+}
+
+.connect-for-comment {
+    position: absolute;
+    top:20px;
+    left:300px;
+}
+
+.connect-for-comment2-div{
+    position: relative;
+    width: 646px;
+    height: 42px;
+}
+
+#connect-for-comment2{
+    display:none;
+    position: absolute;
+    right:200px;
+    top:-20px;
+
+}
+.soyez-le-premier {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+}
+
+.connect-for-like:hover, .connect-for-comment:hover, #connect-for-comment2:hover {
+    background-color:  rgb(236, 97, 66);
+}
+
+.comment-img {
+    margin-top: 9px;
+    width: 44px; 
+    height: 44px; 
+    background-image: url('/media/img/comment.png');
+    background-size: cover;
+    margin-right: 8px;
+
+}
+
+.comment-img:hover {
+    margin-top: 9px;
+    width: 44px; 
+    height: 44px; 
+    background-image: url('/media/img/comment_hover.png');
+    background-size: cover;
+}
+
+
+
+
+
+.voir-div p, #plus-button {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    justify-items: center;
+    font-size: 15px;
+
+}
+
+.voir-div {
+    padding-bottom: 42px;
+}
+
+.plus-img {
+    width: 41px;
+    height: 41px;
+    background-image: url(/media/img/signe-plus.png);
+    background-size: cover;
+}
+
+.plus-img:hover {
+    width: 41px;
+    height: 41px;
+    background-image: url(/media/img/signe-plus-hover.png);
+    background-size: cover;
+}
+
+
+
+.add-comment {
+    margin-bottom: 20px;
+}
+
+.add-comment a, .add-comment {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+.add-comment button:hover {
+    color: rgba(226, 72, 84, 1);
+}
+
+.add-comment .comment-img {
+    height:30px;
+    width: 30px;
+    margin-bottom: 3px;
+}
+
+.add-comment button {
+    font-family: "Kurale";
+}
+
+
+
+
+
+.comments {
+    display: none;
+    position: relative;
+}
+
+.comment {
+    width: 646px;
+    background-color: rgba(233,231,231,1);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+    border-radius: 10px;
+    margin-bottom: 42px;
+    padding: 15px;
+}
+
+
+.author-and-date {
+    display: flex;
+    justify-content: space-between;
+}
+
+.comment-date {
+    font-size: 15px;
+    color:rgba(124, 5, 14, 1)
+
+}
+
+
+
+.comment-body {
+    text-align: justify;
+    margin-top: 15px;
+}
+
+
+.mask-comment {
+    padding-top: 20px;
+    padding-bottom: 42px;
+    display: block;
+    margin:auto;
+    text-align: center;
+    font-size: 15px;
+}
+
+.moins-img {
+    width: 41px;
+    height: 41px;
+    background-image: url(/media/img/signe-moins.png);
+    background-size: cover;
+    display: block;
+    margin:auto;
+}
+
+.moins-img:hover {
+    width: 41px;
+    height: 41px;
+    background-image: url(/media/img/signe-moins-hover.png);
+    background-size: cover;
+}
+
+
+
+/* #endregion */
+
+
+/* #region A Propos */
+
+.a-propos-content{
+    padding-top: 237px;
+    padding-bottom: 77px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) ;
+
+}
+.a-propos-image{
+    height: 500px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    font-family: "Kurale";
+    color:rgba(28, 28, 28, 1);
+
+
+}
+
+.photo-apropos {
+    width: 100%;
+    z-index: -1;
+
+}
+.a-propos-image h2 {
+    font-family: 'Julius' ;
+    font-size: 64px;
+    font-weight: 20;
+
+    color:rgba(255, 255, 255, 1);
+    width:500px;
+    text-decoration: underline;
+
+    left: 50px;
+    top: 50px
+
+}
+
+.a-propos-image h2, .a-propos-image legend {
+    position :absolute;
+}
+
+
+.paragraphe-a-propos {
+    direction: rtl;
+    position:absolute;
+    bottom: 0;
+    right: 0;
+    width: 833px;
+    height: 150px;
+    overflow: auto;
+    
+    background-color: rgba(237, 237, 237, 0.75);
+    border-top-left-radius: 10px;
+    padding-top: 15px;
+    padding-left: 15px;
+    padding-bottom: 5px;
+    padding-right: 5px;
+}
+
+.a-propos-image p {
+    
+    font-size: 15px ;
+    direction: ltr;
+    
+}
+
+.a-propos-image legend {
+    font-size: 15px ;
+    font-style: italic;
+    color:rgba(255, 255, 255, 1);
+
+    padding-left: 15px;
+
+    bottom: 0;
+    left:0
+}
+/* #endregion */
+

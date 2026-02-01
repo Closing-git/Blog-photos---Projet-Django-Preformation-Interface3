@@ -1,0 +1,85 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+
+<!-- AFFICHER ARTICLES -->
+<div class="main-content">
+    {% for article in all_articles %}
+
+    {% if not forloop.counter|divisibleby:"2" %}
+
+    {% if forloop.counter >= 5 %}
+    <div class="plus4">
+    {% endif %}
+
+
+    <div class="img-right-div">
+
+        <a href="{% url 'article_detail' article_id=article.id %}">
+        
+        <div class="left-side">
+            <p class="main-date main-date-left">{{article.creation_date|date:"d F Y" }}</p>    
+            <div class="title-content">
+                <h2>{{article.title}}</h2>
+                <p>{{article.article_content}}</p>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="photos-right">
+            {% if article.is_vertical %}
+            <img class="photo-verticale-main" src="{{article.article_photo.url}}">
+            {% else %}
+            <img class="photo-horizontale-main" src="{{article.article_photo.url}}">
+            {% endif %}
+            </div>
+        </div>
+    </div></a>
+    {% if forloop.counter >= 5 %}
+    </div>
+    {% endif %}
+
+
+    {%endif%}
+
+
+
+
+    {% if forloop.counter|divisibleby:"2" %}
+
+    {% if forloop.counter >= 5 %}
+    <div class="plus4">
+    {% endif %}
+
+
+    <div class="img-left-div">
+
+        <a href="{% url 'article_detail' article_id=article.id %}">
+        
+        <div class="left-side">
+            <div class="photos-left">
+            {% if article.is_vertical %}
+            <img class="photo-verticale-main" src="{{article.article_photo.url}}">
+            {% else %}
+            <img class="photo-horizontale-main" src="{{article.article_photo.url}}">
+            {% endif %}
+            </div>
+        </div>
+
+        <div class="right-side">
+            <p class="main-date main-date-right">{{article.creation_date|date:"d F Y" }}</p>    
+            <div class="title-content">
+                <h2>{{article.title}}</h2>
+                <p>{{article.article_content}}</p>
+            </div>
+        </div>
+    </a></div>
+    {% if forloop.counter >= 5 %}
+    </div>
+    {% endif %}
+    {%endif%}
+
+    {% endfor %}
+</div>
+<div class="plus-img plus-img-main pointer" id="plus-button" onclick="display_articles_main()"></div>
+{% endblock %}

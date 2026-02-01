@@ -1,0 +1,36 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+
+
+    <!-- <form method="post" action=".">
+        {% csrf_token %}
+    As_p => Pour transformer le form en paragraphe, sorte de mise en page -->
+        <!-- {{form.as_p}}
+        <button>Envoyer</button>
+    </form> --> 
+
+
+
+    <div class="login-content">
+        <div class="wrapper_register">
+            <div class="title_register"><span>Laissez-moi un message</span></div>
+
+    <form action="." method="post">
+        {% csrf_token %}
+        <div class="form-div">
+
+        {% for field in form %}
+            <div class="fieldWrapper">
+                
+                <p>{{ field.label_tag }}</p> {{ field }}
+            </div>
+        {% endfor %}
+        <div class="button pointer">
+        <input type="submit" class= "pointer" value="Envoyer" /></div>
+    </form>
+</div>
+</div></div></div>
+
+    
+{% endblock %}

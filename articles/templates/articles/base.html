@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog photos - Closing</title>
+    <script src="{% static 'articles/js/script.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'articles/css/style.css' %}">
+</head>
+<body>
+
+    <!-- HEADER -->
+<header>
+<a class = "header-app" href="{% url 'main' %}"><img class="logo" src="/media/img/closing-logo.png" alt="logo"></a>
+<a class="header-nav" href="{% url 'a_propos' %}"><h2>À PROPOS</h2></a>
+<a class="header-nav" href="{% url 'contact' %}"><h2>CONTACT</h2></a>
+<a class="header-nav" href="{% url 'galerie' %}"><h2>GALERIE</h2></a>
+{% if not user.is_authenticated %}
+
+<div class="user-button-div"> <a class="user-button" id="senregistrer" href="{% url 'register' %}">S'enregistrer</a>
+<a class="user-button" href="{% url 'login' %}">Se connecter</a>
+</div>
+{% else %}
+    <button onclick="menu_user()" class="user-connected-menu">
+    <p  id="connect_user" class="connect_user pointer" >{{request.user}} </p>
+    <img src="/media/img/user_gradient_connected.png" alt="User connecté" class="img-user-connected pointer">
+    </button>
+    <div id="user-menu" class="pointer" >
+    <a class="se-deconnecter" href="{% url 'logout' %}"> SE DECONNECTER</a>
+    </div>
+{% endif %}
+</header>
+
+{% block content %}
+{% endblock %}
+
+<!-- FOOTER -->
+<footer>
+    <div class="left-div">
+        <a href="{% url 'main' %}"><h3 class="link-footer">ACCUEIL</h3></a>
+        <a href="{% url 'a_propos' %}"><h3 class="link-footer">À PROPOS</h3></a>
+        <a href="{% url 'galerie' %}"><h3 class="link-footer">GALERIE</h3></a>
+    </div>
+    <a class="contact-footer" href="{% url 'contact' %}"><h3 class="contact-footer">CONTACT : contact@gmail.com</h3></a>
+    <div class="right-div">
+        <div class="insta">
+            <img id="insta-img" src="/media/img/instagram.png" alt="">
+            <a href="https://www.instagram.com/chlorousse/" target="_blank"><h3>@CHLOROUSSE</h3></a>
+        </div>
+        <p>BLOG PHOTOS CLOSING © 2024 Fersing Chloé</p>
+    </div>    
+</footer>
+</body>
+</html>

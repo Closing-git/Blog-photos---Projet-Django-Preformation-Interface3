@@ -1,0 +1,130 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+
+<!-- ARTICLE --> 
+<div class="article-main"></div>
+<div class="article-content">
+    <div class="date-and-title">
+<p class="article-date">{{article.creation_date|date:"d F Y" }}</p>    
+    <div class="article-title-div" ><h2 class="article-title">{{article.title}}</h2> </div></div>
+    {% if article.is_vertical %}
+    <img class="photo-verticale-article" src="{{article.article_photo.url}}">
+    {% elif article.is_square %}
+    <img class="photo-square-article" src="{{article.article_photo.url}}">
+    {% else %}
+    <img class="photo-horizontale-article" src="{{article.article_photo.url}}">
+    {% endif %}
+    <p class="article-text">{{article.article_content}}</p>
+
+
+
+
+    <!-- LIKES -->
+    <div class="footer-article">
+        
+
+    {% if user.is_authenticated %}
+        {% if liked == True %}
+        <form class="like-form" action="{% url 'like_article' article.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" name="art_id" value="{{article.id}}">
+                <div title="Unlike" class="liked-image pointer"></div> </button>
+            {{total_likes}} likes
+        </form>
+        {% else %}
+        <form class="like-form" action="{% url 'like_article' article.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" name="art_id" value="{{article.id}}">
+                <div title="Like" class="unliked-image pointer"></div></button>
+            {{total_likes}} likes
+        </form>
+        {% endif %}
+
+    {% else %} 
+        <div class="like-form">
+        <div title="Like" onclick="display_connect_for_like()" class="unliked-image-not-authenticated pointer"></div>
+        {{total_likes}} likes
+        <a href="{% url 'login' %}" >
+        <p class="connect-for-like pointer" id="connect-for-like">Connectez-vous pour liker</p>
+        </a>
+    </div>
+    
+    {% endif %}
+    
+    
+    <!-- COMMENTER -->
+    {% if user.is_authenticated %}
+    <div class="comment-form">
+    <a href="{% url 'commentaire' article_id=article.id %}">
+    <div title="Ajouter un commentaire" onclick="display_connect_for_comment()" class="comment-img pointer"></div></a>
+    {{total_commentaries}} commentaires
+    </div>
+    {% else %}
+    <div class="comment-form">
+    <div id="rightclick"  onclick="display_connect_for_comment()" class="comment-img pointer"></div>
+    {{total_commentaries}} commentaires
+    <a href="{% url 'login' %}" >
+        <p class="connect-for-comment pointer" id="connect-for-comment">Connectez-vous pour commenter</p>
+        </a>
+    </div>
+    {% endif %}
+    </div>
+
+
+    <!-- AFFICHER LES COMMENTAIRES / bouton + -->
+    <div class="display-comments">
+    <div class="voir-div pointer">
+    <p onclick="display_comments()" id="voir-les-commentaires">Voir les commentaires </p>
+    <div class="plus-img" id="plus-button" onclick="display_comments()"></div>
+    </div>
+    
+    <!-- AJOUTER COMMENTAIRE -->
+    <div class="comments" id="comments">
+        {% if user.is_authenticated %}
+        <div class="add-comment pointer"><a href="{% url 'commentaire' article_id=article.id %}"><div title="Ajouter un commentaire" class="comment-img pointer"></div><button class="pointer">Ajouter un Commentaire</button>
+        </a></div>
+
+        {% else %}
+        <div class="connect-for-comment2-div">
+    <div class="add-comment pointer"><div title="Ajouter un commentaire" onclick="display_connect_for_comment2()" class="comment-img pointer"></div><button onclick="display_connect_for_comment2()" class="pointer">Ajouter un Commentaire</button>
+    </div>
+    <a href="{% url 'login' %}" ><p id="connect-for-comment2">Connectez-vous pour commenter</p></a>
+    </div>{% endif %}
+    
+    {% if not article.commentaries.all %}
+    <p class="soyez-le-premier">Soyez le premier à écrire un commentaire...</p>
+    
+    <!-- LES COMMENTAIRES -->
+    {% else %}
+        {% for commentary in article.commentaries.all %}
+        <div class="comment">
+
+        <div class="author-and-date">
+        {% if commentary.commentary_name %}
+        <h3 class="comment-author">{{ commentary.commentary_name }}
+        </h3>
+        {% else %}
+        <h3 class="comment-author">Auteur Inconnu
+        </h3>
+        {% endif %}
+
+        <p class="comment-date">Le {{ commentary.commentary_date|date:"d F Y" }}
+        </p>
+        </div>
+
+        <p class="comment-body">{{ commentary.commentary_body }}
+        </p>
+        </div>
+        {% endfor %}
+    {% endif %}
+    <div class="mask-comment pointer">
+    <p onclick="display_comments()">Masquer les commentaires</p>
+    <div class="moins-img" onclick="display_comments()"></div>
+    </div>
+    </div>
+    </div>
+
+</div>
+
+{% endblock %}

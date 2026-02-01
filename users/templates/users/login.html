@@ -1,0 +1,30 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+<div class="login-content">
+    <div class="wrapper_register">
+    <div class="title_register"><span>Connexion</span></div>
+    <form method='POST' action="#">
+        {% csrf_token %}
+        <div class="form-div">
+            <p class="def-form">Nom d'utilisateur</p>
+            <input type="text" name="username" class="form-control">
+            
+            <p class="def-form">Mot de passe</p>
+            <input type="password" name="password" class="form-control">
+        
+
+        <div class="button pointer">
+        <input class="pointer" type="submit" value="Se connecter" />
+        </div>
+    </form>
+    {% for message in messages %}
+        <p class="message-erreurs">{{message}}</p>
+    {% endfor %}
+    <div class="pas-encore-compte">
+        <p>Pas encore de compte ? - <a href="{% url 'register' %}"> S'enregistrer</p></a>
+    </div>
+    </div></div>
+</div></div>
+
+    {% endblock %}

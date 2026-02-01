@@ -1,0 +1,40 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+<div class="login-content">
+    <div class="wrapper_register">
+    <div class="title_register"><span>Créer un compte</span></div>
+    <form method="POST" action="#">
+        {% csrf_token %}
+        <div class="form-div">
+            <p class="def-form">Nom d'utilisateur</p>
+            {{form.username}}
+            
+
+            <p class="def-form">E-mail</p>
+            {{form.email}}
+
+            <p class="def-form">Mot de passe</p>
+            {{form.password1}}
+
+            <p class="def-form">Vérifier le mot de passe</p>
+            {{form.password2}}
+        
+        <div class="button pointer">
+        <input class="pointer" type="submit" value="S'enregistrer" />
+        </div>
+    </form>
+    <!-- Pour montrer les erreurs dans le form : -->
+    {% if form.errors %}
+    <div class="message-erreurs">
+    
+    {{form.errors}}
+    </div>
+    {% endif %}
+    <div class="pas-encore-compte">
+        <p>    Déjà un compte ? - <a href="{% url 'login' %}">Se connecter</p></a>
+    </div>
+    </div>
+</div></div>
+
+    {% endblock %}

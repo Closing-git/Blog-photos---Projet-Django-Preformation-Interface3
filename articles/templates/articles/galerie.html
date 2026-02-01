@@ -1,0 +1,61 @@
+{% extends "articles/base.html" %}
+
+{% block content %}
+<div class = 'galerie-content'>
+<!-- CAROUSSEL PHOTO -->
+
+<div class="container">
+    <h2>Les dernières photos</h2>
+    <div class="slider-wrapper">
+        <div class="slider">
+            <!-- Slice 5 => Prends les 5 premiers articles -->
+        {% for article in all_photos|slice:":7" %}
+        <div class="photo-div">
+            {% if article.is_vertical %}
+        <a href="{% url 'article_detail' article_id=article.id %}">
+            <img title="{{article.title}}" class="caroussel-vertical" src="{{article.article_photo.url}}" alt='image{{forloop.counter}}' id="slide{{forloop.counter}}">
+        </a>
+            {% else %}
+            <a href="{% url 'article_detail' article_id=article.id %}">
+                <img title="{{article.title}}" class="caroussel-horizontal" src="{{article.article_photo.url}}" alt='image{{forloop.counter}}' id="slide{{forloop.counter}}">
+            </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        </div>
+    </div>
+    <div class="slider-nav">
+        {% for article in all_photos|slice:":7" %}
+
+        <a href="#slide{{forloop.counter}}"></a>
+
+        {% endfor %}
+    </div>
+    </div></div>
+
+
+
+<!-- GALLERIE COMPLETE -->
+<div class="galerie-complete-content">
+<h2>Toutes les photos</h2>
+
+<div class="galerie-complete">
+    {% for article in all_photos %}
+    <div class="photo-gallery">
+        <a href="{% url 'article_detail' article_id=article.id %}">
+        {% if article.is_vertical %}
+        <img class="photo-verticale" src="{{article.article_photo.url}}" title="{{article.title}}" alt='photo{{forloop.counter}}' id="photo{{forloop.counter}}">
+        {% else %}
+        <img class="photo-horizontale" src="{{article.article_photo.url}}" title="{{article.title}}" alt='photo{{forloop.counter}}' id="photo{{forloop.counter}}">
+        {% endif %}
+    </a>
+    </div>
+    {% endfor %}</div>
+    <div class="plus-img plus-img-main pointer" id="plus-button" onclick="display_photos_galerie()"></div>
+    
+</div>
+</div>
+</div>
+</div>
+{% endblock %}
